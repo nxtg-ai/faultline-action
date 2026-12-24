@@ -281,7 +281,7 @@ jobs:
               console.error('Scan was DEGRADED — claims went unchecked, so this run proves nothing about detection.');
               process.exit(1);
             }
-            const refuted = j.claims.filter(function (c) { return c.verdict === 'REFUTED'; });
-            if (refuted.length === 0) { console.error('No REFUTED verdict returned.'); process.exit(1); }
+            const refuted = j.claims.filter(function (c) { return c.verdict === 'CONTRADICTED' || c.verdict === 'REFUTED'; });
+            if (refuted.length === 0) { console.error('No CONTRADICTED (before CLI 0.13.0: REFUTED) verdict returned.'); process.exit(1); }
             console.log('LIVE confirmed: ' + refuted.length + ' claim(s) refuted against real sources.');
           " "$JSON"
