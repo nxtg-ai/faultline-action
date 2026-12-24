@@ -189,7 +189,7 @@ repository secret, then pass it as an env var. The check runs inside the job:
     input: 'docs/ai-output.md'
     fail-on: 'high'
   env:
-    GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}     # Gemini (recommended — free tier available)
+    GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}     # Gemini; web search needs billing turned on
     OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}     # GPT-4o-mini
     ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # Claude
     PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }} # Perplexity Sonar (with citations)
@@ -202,7 +202,12 @@ verifying (via the `googleSearch` tool). The others judge from the model's own
 knowledge and return verdicts with no source URLs attached — useful
 as a signal, but not evidence you can show anyone.
 
-Get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com/apikey).
+Get a Gemini API key at [aistudio.google.com](https://aistudio.google.com/apikey) and turn on
+billing for it: Google's web search is not part of the free tier (its price page, read
+2026-12-24). Use CLI version 0.12.4 or newer: 0.12.3 asks for a model that newer Google
+keys cannot use, so nothing is checked. With a Gemini key alone, many claims still read
+`UNVERIFIED`, because the newer Gemini models often answer without searching. A hosted
+Faultline key searches for every claim.
 
 ---
 
