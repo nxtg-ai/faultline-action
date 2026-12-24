@@ -220,9 +220,9 @@ The workflow in `.github/workflows/test.yml` runs the action against fixtures in
 | `GUARD — text mode` | Guard runs, stays advisory, and treats input as data (injection canary) | No |
 | `LIVE — real verification` | A known-false claim is actually refuted against sources | Yes — `GEMINI_API_KEY` |
 
-The first four cover the **rules** engine and run on every PR. Only the last one
-exercises **verification**, because the `mock` provider always returns
-`supported` and so can never produce a red. Without the `GEMINI_API_KEY` secret
+All but the last run on every PR without a key. Only the last one exercises
+**verification**, because the `mock` provider looks nothing up and so can never
+catch a false claim. Without the `GEMINI_API_KEY` secret
 that job emits a warning saying real verification was not exercised, rather than
 passing quietly and leaving the impression it was.
 
