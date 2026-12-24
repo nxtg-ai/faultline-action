@@ -85,7 +85,7 @@ runs:
         if ! INSTALLED=$(faultline version 2>&1); then
           echo "::error::The installed @nxtg/faultline is not runnable. \`faultline version\` failed:"
           printf '%s\n' "$INSTALLED" >&2
-          echo "::error::Pin a known-good release with the 'version' input, e.g. version: '0.12.4'."
+          echo "::error::Pin a known-good release with the 'version' input, e.g. version: '0.12.6'."
           exit 1
         fi
         echo "Installed: $INSTALLED"
