@@ -39,6 +39,13 @@ test('a passing answer passes', () => {
   assert.match(r.log, /Gate PASSED/);
 });
 
+test('the words of CLI 0.13.0 get the same marks as the ones before it', () => {
+  const r = run([[report(false, { claims: ['SUPPORTED', 'CONTRADICTED', 'UNVERIFIED', 'VERIFIED', 'REFUTED', 'UNSUPPORTED'].map((v) => claim(v)) }), 1]]);
+  for (const [mark, word] of [['OK', 'SUPPORTED'], ['!!', 'CONTRADICTED'], ['\\?\\?', 'UNVERIFIED'], ['OK', 'VERIFIED'], ['!!', 'REFUTED'], ['\\?\\?', 'UNSUPPORTED']]) {
+    assert.match(r.log, new RegExp(`\\[${mark}\\] ${word}\\s+Water boils`));
+  }
+});
+
 test('advisory: no gate is asked for, and the step passes', () => {
   const r = run([[report(true, { fail_on: null, claims: [claim('REFUTED')] }), 0]], { FL_GUARD_FAIL_ON: '' });
   assert.equal(r.code, 0);

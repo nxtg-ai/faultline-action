@@ -55,7 +55,7 @@ SARIF results are automatically uploaded to GitHub Code Scanning — no extra st
 | `input` | scan mode — file to scan (repo-relative path) | `README.md` |
 | `text` | guard mode — text to check. Treated as data, never as shell input. | _(empty)_ |
 | `fail-on` | scan mode — minimum severity to fail the build: `critical`, `high`, `medium`, `low` | `high` |
-| `guard-fail-on` | guard mode — `refuted` or `unsupported`. Empty means advisory. | _(empty)_ |
+| `guard-fail-on` | guard mode — `refuted` or `unsupported`; CLI 0.13.0 and newer also take their new names, `contradicted` and `unverified`. Empty means advisory. | _(empty)_ |
 | `provider` | AI provider: `gemini`, `openai`, `claude`, `perplexity`, `mock`. Auto-detected from env vars if not set. | _(auto)_ |
 | `version` | Version of `@nxtg/faultline` to install. Pin for reproducible runs. | `latest` |
 | `output-path` | scan mode — path to write SARIF output | `faultline.sarif` |
@@ -206,7 +206,7 @@ billing for it: Google's web search is not part of the free tier (its price page
 2026-12-24). Use CLI version 0.12.6 or newer, which searches the web for each claim. Most
 claims then get a verdict with pages to open, but not every one: a search can bring back no
 page, and such a claim reads `UNVERIFIED`. A false sentence that does not say what it is
-about ("It stands 300 metres tall.") can read `VERIFIED`. Google also limits searches a day,
+about ("It stands 300 metres tall.") can read `SUPPORTED` (`VERIFIED` before CLI 0.13.0). Google also limits searches a day,
 with billing on too; a claim past the limit is reported as not checked.
 
 ---

@@ -24,7 +24,7 @@ inputs:
     required: false
     default: 'high'
   guard-fail-on:
-    description: 'guard mode — refuted or unsupported. Empty means advisory: report, never fail.'
+    description: 'guard mode — refuted or unsupported (CLI 0.13.0 and newer also take their new names, contradicted and unverified). Empty means advisory: report, never fail.'
     required: false
     default: ''
   provider:

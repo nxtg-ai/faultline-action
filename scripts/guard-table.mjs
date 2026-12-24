@@ -2,7 +2,8 @@
 // Exit 0 when the report was read, 1 when it is not a guard report (its text is then printed as it is).
 import { readFileSync } from 'node:fs';
 
-const MARK = { VERIFIED: '[OK]', REFUTED: '[!!]', UNSUPPORTED: '[??]', MIXED: '[~~]', UNCHECKED: '[--]' };
+// The CLI's words since 0.13.0, and the three it used before (VERIFIED, REFUTED, UNSUPPORTED).
+const MARK = { SUPPORTED: '[OK]', CONTRADICTED: '[!!]', UNVERIFIED: '[??]', VERIFIED: '[OK]', REFUTED: '[!!]', UNSUPPORTED: '[??]', MIXED: '[~~]', UNCHECKED: '[--]' };
 const WHY = {
   provider_error: 'the provider errored',
   provider_out_of_credits: 'the provider account is out of credits; re-running will not help until it has credits',
