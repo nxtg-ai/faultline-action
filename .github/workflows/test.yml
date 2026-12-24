@@ -9,6 +9,8 @@ name: Test Action
 #
 # So the pair below is split, and each job says which half it covers:
 #
+#   guard-script                 — scripts/guard.sh with a stand-in engine: it asks once,
+#                                  and the log, the saved report and the gate agree.
 #   red-fixture / green-fixture  — rules engine, no secrets, runs on every PR.
 #                                  Proves the action FAILS on bad content and
 #                                  PASSES on clean content.
@@ -159,6 +161,16 @@ jobs:
   # --------------------------------------------------------------------------
   # GUARD — the PR-body path, on text rather than a file.
   # --------------------------------------------------------------------------
+  guard-script:
+    name: 'GUARD SCRIPT — one engine call; log, file and gate agree'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run guard.sh against a stand-in engine
+        shell: bash
+        run: node --test tests/guard.test.mjs
+
   guard-mode:
     name: 'GUARD — text mode, advisory by default, input treated as data'
     runs-on: ubuntu-latest
