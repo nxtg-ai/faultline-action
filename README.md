@@ -198,8 +198,9 @@ repository secret, then pass it as an env var. The check runs inside the job:
 The provider is auto-detected from whichever key is present. Use `provider: 'gemini'` to force a specific provider.
 
 **For evidence, use a hosted Faultline key.** It searches the web for every claim. With
-your own keys, Gemini is the one that searches (the `googleSearch` tool): see below. The others judge from the model's own knowledge and return verdicts with no source URLs attached — useful
-as a signal, but not evidence you can show anyone.
+your own keys, Gemini is the one that searches (the `googleSearch` tool): see below. With
+only an OpenAI or Claude key, claims read unverified, because neither brings a page to check
+against. A cited DOI is still looked up.
 
 Get a Gemini API key at [aistudio.google.com](https://aistudio.google.com/apikey) and turn on
 billing for it: Google's web search is not part of the free tier (its price page, read
