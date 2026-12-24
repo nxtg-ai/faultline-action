@@ -163,44 +163,7 @@ runs:
         FL_PROVIDER: ${{ inputs.provider }}
         FL_GUARD_FAIL_ON: ${{ inputs.guard-fail-on }}
       run: |
-        set -uo pipefail
-
-        # printf %s, never echo — the text is untrusted and may start with a dash
-        # or contain escapes that echo would interpret.
-        printf '%s' "$FL_TEXT" > faultline-guard-input.txt
-
-        if [ ! -s faultline-guard-input.txt ] || ! grep -q '[^[:space:]]' faultline-guard-input.txt; then
-          echo "faultline: guard received empty text — nothing to check." >&2
-          echo "guard-passed=true" >> "$GITHUB_OUTPUT"
-          echo "guard-json=" >> "$GITHUB_OUTPUT"
-          exit 0
-        fi
-
-        ARGS=()
-        if [ -n "$FL_PROVIDER" ]; then
-          ARGS+=(--provider "$FL_PROVIDER")
-        fi
-        if [ -n "$FL_GUARD_FAIL_ON" ]; then
-          ARGS+=(--fail-on "$FL_GUARD_FAIL_ON")
-        fi
-
-        # JSON first (the machine-readable artefact), then the readable table for
-        # the log. The exit code of record is the table run: identical inputs, and
-        # running it last means $? is the gate verdict.
-        set +e
-        faultline guard ${ARGS[@]+"${ARGS[@]}"} --json < faultline-guard-input.txt > faultline-guard.json
-        faultline guard ${ARGS[@]+"${ARGS[@]}"} < faultline-guard-input.txt
-        GUARD_EXIT=$?
-        set -e
-
-        echo "guard-json=faultline-guard.json" >> "$GITHUB_OUTPUT"
-        if [ "$GUARD_EXIT" -eq 0 ]; then
-          echo "guard-passed=true" >> "$GITHUB_OUTPUT"
-        else
-          echo "guard-passed=false" >> "$GITHUB_OUTPUT"
-        fi
-
-        exit $GUARD_EXIT
+        bash "$GITHUB_ACTION_PATH/scripts/guard.sh"
 
     - name: Upload SARIF to GitHub Code Scanning
       uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5

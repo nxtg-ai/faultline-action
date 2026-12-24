@@ -105,6 +105,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 ```
 
+The text is checked once per run. The table in the log, the file at `guard-json` and
+the result of the step all come from that one check. (Up to v1.1.4 it was checked
+twice, which cost twice and could give two different answers.)
+
 Without `guard-fail-on` the step reports and always passes. With it, the step
 fails on a refuted claim — **and also fails when verification was degraded**, on
 the grounds that claims which were never checked are not claims that passed.
@@ -212,6 +216,7 @@ The workflow in `.github/workflows/test.yml` runs the action against fixtures in
 | `RED — seeded-bad fixture must fail` | The gate fails on bad content | No |
 | `GREEN — clean fixture must pass` | Clean content passes, with a report | No |
 | `SARIF — valid report` | The report is well-formed and not empty for bad content | No |
+| `GUARD SCRIPT` | Guard asks the engine once; log, saved report and gate agree; text cannot give the runner a command | No |
 | `GUARD — text mode` | Guard runs, stays advisory, and treats input as data (injection canary) | No |
 | `LIVE — real verification` | A known-false claim is actually refuted against sources | Yes — `GEMINI_API_KEY` |
 
