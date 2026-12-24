@@ -197,17 +197,16 @@ repository secret, then pass it as an env var. The check runs inside the job:
 
 The provider is auto-detected from whichever key is present. Use `provider: 'gemini'` to force a specific provider.
 
-**Use Gemini if you want evidence.** Gemini retrieves live sources while
-verifying (via the `googleSearch` tool). The others judge from the model's own
-knowledge and return verdicts with no source URLs attached — useful
+**For evidence, use a hosted Faultline key.** It searches the web for every claim. With
+your own keys, Gemini is the one that can search (the `googleSearch` tool), but not for
+every claim: see below. The others judge from the model's own knowledge and return verdicts with no source URLs attached — useful
 as a signal, but not evidence you can show anyone.
 
 Get a Gemini API key at [aistudio.google.com](https://aistudio.google.com/apikey) and turn on
 billing for it: Google's web search is not part of the free tier (its price page, read
 2026-12-24). Use CLI version 0.12.4 or newer: 0.12.3 asks for a model that newer Google
-keys cannot use, so nothing is checked. With a Gemini key alone, many claims still read
-`UNVERIFIED`, because the newer Gemini models often answer without searching. A hosted
-Faultline key searches for every claim.
+keys cannot use, so nothing is checked. With a Gemini key alone, most claims still read
+`UNVERIFIED` in 0.12.4, because the newer Gemini models often answer without searching.
 
 ---
 
