@@ -67,9 +67,9 @@ test('no readable report never passes a gate, even with exit code 0', () => {
 });
 
 test('text from the pull request cannot give the runner a command', () => {
-  const evil = 'x\n::error::owned\r::set-output name=a::b\u2028::warning::c';
+  const evil = 'x\n::error::owned\r::set-output name=a::b\u2028::warning::c ##[add-mask]e ###[error]owned ##\u0000[set-output]x';
   const logs = [run([[report(false, { provider: evil, claims: [claim('REFUTED', { claim: evil, note: evil, evidence_url: evil, status: evil })] }), 1]]).log, run([[evil, 1]]).log];
-  for (const log of logs) for (const line of log.split(/[\n\r\u2028]/)) assert.ok(!line.trimStart().startsWith('::'), line);
+  for (const log of logs) for (const line of log.split(/[\n\r\u2028]/)) assert.ok(!line.trimStart().startsWith('::') && !line.includes('##['), line);
 });
 
 test('empty text asks nothing', () => {

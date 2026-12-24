@@ -10,8 +10,9 @@ const WHY = {
   output_truncated: "the provider's reply was cut off at its output limit",
 };
 // The text comes from whoever opened the pull request: keep it on one line, so
-// no line of it can start with a "::" workflow command.
-const flat = (s) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim();
+// no line of it can start with a "::" workflow command, and break up "##[", which
+// the runner reads as a command anywhere in a line.
+const flat = (s) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').replace(/##(?=\[)/g, '## ').trim();
 const cut = (s, n) => (flat(s).length <= n ? flat(s) : `${flat(s).slice(0, n - 1)}…`);
 
 const raw = readFileSync(process.argv[2], 'utf8');
